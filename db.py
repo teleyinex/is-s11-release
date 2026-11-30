@@ -9,6 +9,7 @@ class Database:
         with open(self.path, "a", encoding="utf-8") as log:
             log.write(f"{key},{value}\n")
         self.index[key] = value
+        return "OK"
 
     def get(self, key):
         return self.index.get(key)
