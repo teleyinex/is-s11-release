@@ -12,3 +12,7 @@ class Database:
 
     def get(self, key):
         return self.index.get(key)
+
+    def delete(self, key):
+        self.set(key, "__tombstone__")
+        self.index.pop(key, None)
